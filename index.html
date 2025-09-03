@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarIQ - Votre énergie solaire, vos économies instantanées</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        solarGreen: '#22c55e',
+                        solarDark: '#1e293b',
+                        solarOrange: '#f97316',
+                        solarLight: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1772&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .sun-animation {
+            animation: sunPulse 4s infinite alternate;
+        }
+        
+        @keyframes sunPulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            100% { transform: scale(1.05); opacity: 1; }
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .simulator-input {
+            transition: all 0.3s ease;
+        }
+        
+        .simulator-input:focus {
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.3);
+        }
+        
+        .testimonial-slider {
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+        }
+        
+        .testimonial-slider::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="w-10 h-10 rounded-full bg-solarGreen flex items-center justify-center text-white font-bold text-xl mr-2">SQ</div>
+                <span class="text-xl font-bold text-solarDark">Solar<span class="text-solarGreen">IQ</span></span>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="text-solarDark font-medium hover:text-solarGreen transition">Accueil</a>
+                <a href="#" class="text-solarDark font-medium hover:text-solarGreen transition">Solutions</a>
+                <a href="#" class="text-solarDark font-medium hover:text-solarGreen transition">Simulateur</a>
+                <a href="#" class="text-solarDark font-medium hover:text-solarGreen transition">Blog</a>
+                <a href="#" class="text-solarDark font-medium hover:text-solarGreen transition">À propos</a>
+                <a href="#" class="text-solarDark font-medium hover:text-solarGreen transition">Contact</a>
+            </nav>
+            
+            <button class="bg-solarOrange text-white px-4 py-2 rounded-full font-medium hover:bg-orange-600 transition hidden md:block">
+                Calculez vos économies
+            </button>
+            
+            <button class="md:hidden text-solarDark">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg py-20 md:py-32 text-center text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-2xl mx-auto">
+                <div class="w-24 h-24 mx-auto mb-6 bg-yellow-400 rounded-full flex items-center justify-center sun-animation">
+                    <i class="fas fa-sun text-4xl text-yellow-200"></i>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">Votre énergie solaire, vos économies instantanées</h1>
+                <p class="text-xl mb-8">Découvrez comment réduire votre facture d'électricité jusqu'à 70% avec nos solutions solaires sur mesure</p>
+                <button class="bg-solarOrange text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-orange-600 transition">
+                    Démarrer la simulation
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aperçu Simulateur -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-solarDark mb-12">Simulez vos économies en 30 secondes</h2>
+            
+            <div class="max-w-2xl mx-auto bg-slate-100 rounded-2xl p-6 md:p-8 shadow-lg">
+                <div class="mb-6">
+                    <label class="block text-solarDark font-medium mb-2">Votre consommation mensuelle</label>
+                    <input type="range" min="50" max="500" value="150" class="w-full h-2 bg-slate-300 rounded-lg appearance-none cursor-pointer">
+                    <div class="flex justify-between text-solarDark mt-1">
+                        <span>50€</span>
+                        <span class="font-semibold">150€/mois</span>
+                        <span>500€</span>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-solarDark font-medium mb-2">Type de logement</label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="bg-white py-3 px-4 rounded-lg border border-solarGreen text-solarGreen font-medium">Maison</button>
+                        <button class="bg-slate-200 py-3 px-4 rounded-lg border border-transparent text-solarDark font-medium">Appartement</button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-4 mb-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-semibold text-solarDark">Vos économies potentielles</h3>
+                        <span class="text-solarGreen font-bold text-xl">~125€/mois</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2.5">
+                        <div class="bg-solarGreen h-2.5 rounded-full" style="width: 75%"></div>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <button class="bg-solarGreen text-white px-6 py-3 rounded-full font-medium hover:bg-green-600 transition">
+                        Voir le simulateur complet
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Storytelling / Mission -->
+    <section class="py-16 bg-slate-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-solarDark mb-12">Pourquoi choisir SolarIQ ?</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl p-6 text-center card-hover">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-orange-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-euro-sign text-2xl text-solarOrange"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-solarDark mb-3">Économies Réelles</h3>
+                    <p class="text-solarDark">Jusqu'à 70% d'économies sur votre facture d'électricité avec une installation optimisée.</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-6 text-center card-hover">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-green-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-leaf text-2xl text-solarGreen"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-solarDark mb-3">Impact Carbone</h3>
+                    <p class="text-solarDark">Réduisez votre empreinte écologique avec une énergie 100% propre et renouvelable.</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-6 text-center card-hover">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-microchip text-2xl text-blue-500"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-solarDark mb-3">Technologie Premium</h3>
+                    <p class="text-solarDark">Des panneaux haute performance et un suivi intelligent de votre production.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Témoignages -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-solarDark mb-12">Ils nous font confiance</h2>
+            
+            <div class="flex overflow-x-auto testimonial-slider pb-6 -mx-4 px-4">
+                <div class="flex space-x-6">
+                    <div class="min-w-[300px] md:min-w-[400px] bg-slate-100 rounded-2xl p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-solarGreen rounded-full"></div>
+                            <div class="ml-4">
+                                <h4 class="font-semibold">Marie Dupont</h4>
+                                <p class="text-sm text-slate-600">Propriétaire à Nantes</p>
+                            </div>
+                        </div>
+                        <div class="flex text-yellow-400 mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-solarDark">"Grâce à SolarIQ, j'ai réduit ma facture d'électricité de 60%. L'installation s'est parfaitement déroulée et le suivi est impeccable."</p>
+                    </div>
+                    
+                    <div class="min-w-[300px] md:min-w-[400px] bg-slate-100 rounded-2xl p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-blue-500 rounded-full"></div>
+                            <div class="ml-4">
+                                <h4 class="font-semibold">Pierre Martin</h4>
+                                <p class="text-sm text-slate-600">Chef d'entreprise à Lyon</p>
+                            </div>
+                        </div>
+                        <div class="flex text-yellow-400 mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="text-solarDark">"Nous avons équipé notre entreprise de panneaux solaires et les économies réalisées nous ont permis de rentabiliser l'investissement en seulement 5 ans."</p>
+                    </div>
+                    
+                    <div class="min-w-[300px] md:min-w-[400px] bg-slate-100 rounded-2xl p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-solarOrange rounded-full"></div>
+                            <div class="ml-4">
+                                <h4 class="font-semibold">Sophie Leroux</h4>
+                                <p class="text-sm text-slate-600">Propriétaire à Bordeaux</p>
+                            </div>
+                        </div>
+                        <div class="flex text-yellow-400 mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-solarDark">"Simulateur très précis, équipe à l'écoute et installation de qualité. Je recommande vivement SolarIQ pour ceux qui veulent passer au solaire."</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="bg-solarDark text-white px-6 py-3 rounded-full font-medium hover:bg-slate-800 transition">
+                    Contactez-nous pour un devis personnalisé
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-solarDark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-solarGreen flex items-center justify-center text-white font-bold text-xl mr-2">SQ</div>
+                        <span class="text-xl font-bold">Solar<span class="text-solarGreen">IQ</span></span>
+                    </div>
+                    <p class="text-slate-400">Votre partenaire pour la transition énergétique</p>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Navigation</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-slate-400 hover:text-white transition">Accueil</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-white transition">Solutions</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-white transition">Simulateur</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-white transition">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Légal</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-slate-400 hover:text-white transition">Mentions légales</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-white transition">Politique de confidentialité</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-white transition">Conditions générales</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Newsletter</h3>
+                    <p class="text-slate-400 mb-4">Inscrivez-vous pour recevoir nos conseils et offres exclusives</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Votre email" class="px-4 py-2 rounded-l-lg w-full text-solarDark">
+                        <button class="bg-solarOrange px-4 py-2 rounded-r-lg">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-slate-400">© 2023 SolarIQ. Tous droits réservés.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center hover:bg-slate-600 transition">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center hover:bg-slate-600 transition">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center hover:bg-slate-600 transition">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center hover:bg-slate-600 transition">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Script pour le slider de témoignages
+        document.addEventListener('DOMContentLoaded', function() {
+            const slider = document.querySelector('.testimonial-slider');
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+            
+            slider.addEventListener('mousedown', (e) => {
+                isDown = true;
+                slider.classList.add('active');
+                startX = e.pageX - slider.offsetLeft;
+                scrollLeft = slider.scrollLeft;
+            });
+            
+            slider.addEventListener('mouseleave', () => {
+                isDown = false;
+                slider.classList.remove('active');
+            });
+            
+            slider.addEventListener('mouseup', () => {
+                isDown = false;
+                slider.classList.remove('active');
+            });
+            
+            slider.addEventListener('mousemove', (e) => {
+                if(!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - slider.offsetLeft;
+                const walk = (x - startX) * 2;
+                slider.scrollLeft = scrollLeft - walk;
+            });
+            
+            // Animation au défilement
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fadeIn');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.card-hover').forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
